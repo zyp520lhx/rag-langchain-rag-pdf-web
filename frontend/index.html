@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文献 RAG 问答系统</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <h1>文献 RAG 问答系统</h1>
+          <p>请上传论文文献 ，基于论文原文进行精准问答与信息提取。</p>
+        </div>
+        <button id="clearBtn" class="ghost-button" type="button">清空文档</button>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel upload-panel">
+          <h2>论文文献上传</h2>
+          <label class="dropzone" for="pdfInput">
+            <input id="pdfInput" type="file" accept="application/pdf" multiple />
+            <span class="drop-title">选择或拖入文档</span>
+            <span class="drop-subtitle">支持批量上传，多页论文自动解析</span>
+          </label>
+          <button id="uploadBtn" class="primary-button" type="button">上传并建立索引</button>
+
+          <div class="status" id="uploadStatus">等待上传论文文献。</div>
+
+          <div class="document-list-header">
+            <h3>已上传文件</h3>
+            <button id="refreshBtn" class="small-button" type="button">刷新</button>
+          </div>
+          <ul id="documentList" class="document-list"></ul>
+        </aside>
+
+        <section class="panel qa-panel">
+          <h2>论文问答</h2>
+          <textarea
+            id="questionInput"
+            rows="5"
+            placeholder="例如：请提取这些论文的研究问题、方法、数据集、实验结论和局限性。"
+          ></textarea>
+          <div class="question-actions">
+            <button class="quick-question" type="button" data-question="请总结上传论文的研究背景、核心问题、方法和主要结论。">论文概览</button>
+            <button class="quick-question" type="button" data-question="请提取论文中的方法、数据集、实验指标和关键结果，并标注来源页码。">实验信息</button>
+            <button class="quick-question" type="button" data-question="请列出论文的创新点、局限性和未来研究方向。">论文的创新与局限</button>
+            <button class="quick-question" type="button" data-question="请介绍论文中提出的模块及其功能。">介绍提出的模块</button>
+            <button id="askBtn" class="primary-button" type="button">提问</button>
+          </div>
+
+          <article class="answer-box">
+            <div class="answer-header">
+              <h3>回答</h3>
+              <span id="answerState">尚未提问</span>
+            </div>
+            <div id="answerContent" class="answer-content">上传论文后，在上方输入问题开始检索问答。</div>
+          </article>
+
+          <article class="sources-box">
+            <h3>引用来源</h3>
+            <div id="sourcesContent" class="sources-content">暂无来源。</div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
